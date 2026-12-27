@@ -19,15 +19,7 @@ function slugify(value = "") {
 }
 
 const AllDestination = async () => {
-  const jwtToken = await auth.api.getToken({
-    headers: await headers(),
-  });
-
-  const res = await fetch(apiUrl(), {
-    headers: {
-      authorization: `bazar ${jwtToken?.token}`,
-    },
-  });
+  const res = await fetch(apiUrl());
 
   if (!res.ok) {
     throw new Error(`Failed to load destinations: ${res.status}`);
